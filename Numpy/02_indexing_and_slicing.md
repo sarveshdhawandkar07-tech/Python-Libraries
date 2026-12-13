@@ -82,3 +82,67 @@ array([[3, 4],
 x[np.array([1, -1]),np.array([1,1])]
 array([4, 6])
 ```
+Multidimensional index arrays :  
+```numpy
+y = np.arange(35).reshape(5, 7)
+y
+array([[ 0,  1,  2,  3,  4,  5,  6],
+       [ 7,  8,  9, 10, 11, 12, 13],
+       [14, 15, 16, 17, 18, 19, 20],
+       [21, 22, 23, 24, 25, 26, 27],
+       [28, 29, 30, 31, 32, 33, 34]])
+y[np.array([0, 2, 4]), np.array([0, 1, 2])]
+array([ 0, 15, 30])
+```
+- If indexing arrays are have same shape then the resulted array will also be of same shape.
+- in above example, the first index value is 0 for both index arrays so the first value of the resultant array will be y[0,0]. Similarly, the
+  next is y[2,1] and last is y[4,2].
+- If the index arrays do not have the same shape, there is an attempt to broadcast them to the same shape. If they cannot be broadcast to the same shape, an exception is raised:
+  ```numpy
+  y[np.array([0, 2, 4]), np.array([0, 1])]
+  Traceback (most recent call last):
+  ...
+  IndexError: shape mismatch: indexing arrays could not be broadcast
+  together with shapes (3,) (2,)
+  ```
+- We can also partially index an array
+  ```numpy
+  y[np.array([0, 2, 4])]
+  array([[ 0,  1,  2,  3,  4,  5,  6],
+       [14, 15, 16, 17, 18, 19, 20],
+       [28, 29, 30, 31, 32, 33, 34]])
+  ```
+  It results in the construction of a new array where each value of the index array selects one row from the array being indexed and the resultant array has the resulting shape (number of index elements, size of row).
+
+- In general, the shape of the resultant array will be the concatenation of the shape of the index array (or the shape that all the index arrays were broadcast to) with the shape of any unused dimensions (those not indexed) in the array being indexed.
+  for ex.,
+  ```numpy
+  import numpy as np
+  
+  x = np.zeros((10, 4, 5))
+  
+  # A 2D index array with shape (2, 3) selecting from axis 0
+  idx = np.array([[0, 1, 2],
+                [7, 8, 9]])
+  
+  result = x[idx]
+  print(result.shape)  # Output: (2, 3, 4, 5)
+  ```
+for getting different examples access, [Integer array indexing](https://numpy.org/doc/stable/user/basics.indexing.html#integer-array-indexing)  
+Boolean array Indexing :  
+- Here, indexing array is of boolean type such as may be returned from comparison operators.  
+  for ex., i] one may wish to select all entries from an array which are not numpy.nan:  
+  ```numpy
+  x = np.array([[1., 2.], [np.nan, 3.], [np.nan, np.nan]])
+  x[~np.isnan(x)]
+  array([1., 2., 3.])
+  ```
+  ii] Or wish to add a constant to all negative elements:
+  ```numpy
+  x = np.array([1., -1., -2., 3])
+  x[x < 0] += 20
+  x
+  array([ 1., 19., 18., 3.])
+  ```
+  must see other examples from [Boolean array indexing](https://numpy.org/doc/stable/user/basics.indexing.html#boolean-array-indexing)
+  
