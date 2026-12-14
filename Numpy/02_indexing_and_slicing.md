@@ -4,19 +4,31 @@
 
 **Indexing and Slicing in multi-dimensional arrays :**
 - Multidimensional arrays can have one index per axis, This indices are given in a tuple separated by commas :
-  ```
+  ```numpy
   def f(x, y):
-    return 10 * x + y
+      return 10 * x + y
+
   b = np.fromfunction(f, (5, 4), dtype=np.int_)
   b
-  b[2, 3]  
+  array([[ 0,  1,  2,  3],
+       [10, 11, 12, 13],
+       [20, 21, 22, 23],
+       [30, 31, 32, 33],
+       [40, 41, 42, 43]])
+  b[2, 3]
+  23
   b[0:5, 1]  # each row in the second column of b
+  array([ 1, 11, 21, 31, 41])
   b[:, 1]    # equivalent to the previous example
+  array([ 1, 11, 21, 31, 41])
   b[1:3, :]  # each column in the second and third row of b
+  array([[10, 11, 12, 13],
+       [20, 21, 22, 23]])
   ```
 - When fewer indices are provided than the number of axes, the missing indices are considered complete slices:
   ```
   b[-1]   # the last row. Equivalent to b[-1, :]
+  array([40, 41, 42, 43])
   ```
 - The dots (...) represent as many colons as needed to produce a complete indexing tuple. For example, if x is an array with 5 axes, then
 
@@ -41,12 +53,38 @@ derived from it are garbage-collected. In such cases an explicit copy() is recom
 ```
 for row in b:
     print(row)
+
+[0 1 2 3]
+[10 11 12 13]
+[20 21 22 23]
+[30 31 32 33]
+[40 41 42 43]
 ```
 
 if one wants to perform an operation on each element in the array, one can use the flat attribute which is an iterator over all the elements of the array:  
 ```
 for element in b.flat:
     print(element)
+0
+1
+2
+3
+10
+11
+12
+13
+20
+21
+22
+23
+30
+31
+32
+33
+40
+41
+42
+43
 ```
 
 - arr[a,b] is more efficient accessing that arr[a][b] as it eliminates the temporary array creation.
