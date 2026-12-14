@@ -146,3 +146,33 @@ Boolean array Indexing :
   ```
   must see other examples from [Boolean array indexing](https://numpy.org/doc/stable/user/basics.indexing.html#boolean-array-indexing)
   
+**Structured Array indexing :**  
+in structured array, we define the multiple datatypes for the elements present in it for ex.,  
+```numpy
+x = np.array([('Rex', 9, 81.0), ('Fido', 3, 27.0)],
+             dtype=[('name', 'U10'), ('age', 'i4'), ('weight', 'f4')])
+x
+array([('Rex', 9, 81.), ('Fido', 3, 27.)],
+      dtype=[('name', '<U10'), ('age', '<i4'), ('weight', '<f4')])
+x[1]
+np.void(('Fido', 3, 27.0), dtype=[('name', '<U10'), ('age', '<i4'), ('weight', '<f4')])
+```
+You can access and modify individual fields of a structured array by indexing with the field name:  
+```numpy
+x['age']
+array([9, 3], dtype=int32)
+x['age'] = 5
+x
+array([('Rex', 5, 81.), ('Fido', 5, 27.)],
+      dtype=[('name', '<U10'), ('age', '<i4'), ('weight', '<f4')])
+```
+for more detailed knowledge visit [Structured Array](https://numpy.org/doc/stable/user/basics.rec.html#structured-arrays)  
+
+**Assigning values to indexed arrays :**  
+The value being assigned to the indexed array must be shape consistent (the same shape or broadcastable to the shape the index produces).  
+```numpy
+x = np.arange(10)
+x[2:7] = 1
+# an array of the right size
+x[2:7] = np.arange(5)
+```
