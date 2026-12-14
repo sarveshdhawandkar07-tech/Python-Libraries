@@ -40,3 +40,24 @@ Broadcasting is a powerful tool for writing short and usually intuitive code tha
 there are cases when broadcasting uses unnecessarily large amounts of memory for a particular algorithm. In these cases, it is better 
 to write the algorithm’s outer loop in Python. This may also produce more readable code, as algorithms that use broadcasting tend to 
 become more difficult to interpret as the number of dimensions in the broadcast increases.
+
+np.ix_() function :  
+- broadcasting can be achieved using this function without changing the dimensions explicitly.
+  ```numpy
+  rows = np.array([0, 3], dtype=np.intp)
+  columns = np.array([0, 2], dtype=np.intp)
+  rows[:, np.newaxis]
+  array([[0],
+       [3]])
+  x[rows[:, np.newaxis], columns]
+  array([[ 0,  2],
+       [ 9, 11]])
+  ```
+  using ix_ function it can be simplified to,
+  ```numpy
+  x[np.ix_(rows, columns)]
+  array([[ 0,  2],
+       [ 9, 11]])
+  ```
+- this function can be used in both boolean and integer array indexing. 
+  
