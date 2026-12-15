@@ -124,3 +124,13 @@ np.hsplit() and np.vsplit() :
 | **Example (`(2, 4)` array)** | `np.hsplit(arr, 2)` → two `(2, 2)` arrays | `np.vsplit(arr, 2)` → two `(1, 4)` arrays |
 | **Return Type** | Python `list` of array **views** | Python `list` of array **views** |
 
+- `numpy.split(arr,indices_or_sections,axis=0)` --> Split array into multiple sub-arrays of equal size.
+  - if indices_or_sections is an integer the array will be divided into N equal arrays along axis. If such a split is not possible, an error is raised.
+  - If indices_or_sections is a 1-D array of sorted integers, the entries indicate where along axis the array is split. For example, [2, 3] would, for axis=0, result in
+	ary[:2]
+	ary[2:3]
+	ary[3:]
+  - If an index exceeds the dimension of the array along axis, an empty sub-array is returned correspondingly.
+
+- `numpy.array_split()` --> Split an array into multiple sub-arrays.
+  - The only difference between these functions is that array_split allows indices_or_sections to be an integer that does not equally divide the axis. For an array of length l that should be split into n sections, it returns l % n sub-arrays of size l//n + 1 and the rest of size l//n.
