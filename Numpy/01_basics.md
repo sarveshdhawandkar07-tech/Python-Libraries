@@ -5,35 +5,35 @@ Specifications of numpy array :
 - All elements are required to be of same datatypes
 
 Important attributes for ndarray object :  
-- ndarray.ndim --> the number of axes (dimensions) of the array.
-- ndarray.shape --> a tuple indicating size of the array in each dimension for ex., (n,m)
-- ndarray.size --> the total number of elements of the array. for ex., n x m
-- ndarray.dtype --> object describes the type of elements in the array
-- ndarray.itemsize --> a size in bytes of element present in array
+- `ndarray.ndim` --> the number of axes (dimensions) of the array.
+- `ndarray.shape` --> a tuple indicating size of the array in each dimension for ex., (n,m)
+- `ndarray.size` --> the total number of elements of the array. for ex., n x m
+- `ndarray.dtype` --> object describes the type of elements in the array
+- `ndarray.itemsize` --> a size in bytes of element present in array
 
 **Array Creation :**  
-- var = np.array()
+- `var = np.array()`
   - it takes a sequence of numbers as an argument
   - deduces dtype based on the elements present in the sequence
   - we can also specify dtype using argument *dtype=* for ex., dtype=np.complex128
-- var = np.zeros()
+- `var = np.zeros()`
   - create an array of zeros
   - takes a shape as the argument for ex. (n,m)
   - dtype=float (default is np.float64)
-- var = np.ones()
+- `var = np.ones()`
   - create an array of ones
   - takes a shape as the argument
   - dtype=float by default
-- var = np.empty()
+- `var = np.empty()`
   - create an array of random number depends of state of the memory
   - default dtype=float
   - it also takes shape as the argument
-- var = np.arange()
+- `var = np.arange()`
   - create an array of sequence of numbers
   - Syntax : ```np.arange(start,stop,step,dtype=None)```
-  - start, stop and step can be int or float values but for float values we have to be careful it sometimes include the last or exclude the last and act unpredictable for that we use np.linspace().
+  - start, stop and step can be int or float values but for float values we have to be careful it sometimes include the last or exclude the last and act unpredictable for that we use `np.linspace()`.
   - it creates 1D array always we have to use .reshape() to shape it
-- var = np.linspace()
+- `var = np.linspace()`
   - it also gives 1D array
   - Syntax : ```np.linspace(start,stop,num=50,endpoint=True,retstep=False,dtype=None)```
   - The numpy.linspace() function creates a 1D NumPy array of evenly spaced numbers over a specified interval, where you specify the exact number of elements you want rather than the step size.
@@ -71,6 +71,18 @@ To disable this behaviour and force NumPy to print the entire array, you can cha
 ```python 
 np.set_printoptions(threshold=sys.maxsize)  # sys module should be imported
 ```
-  
+
+**Creating arrays with random values :**  
+- Create a generator object :
+```Python
+import numpy as np
+rng = np.random.default_rng(num) # generator object
+```
+to actually get numbers out of it we use following methods :  
+1. `rng.random(shape)` : Random floats between 0.0 (inclusive) and 1.0 (exclusive).
+2. `rng.integers(low,high,size=(n,m))` : Random whole numbers from low up to high (not including).
+3. `rng.normal(loc, scale, size=val)` : Random numbers from a bell curve (loc = mean, scale = std dev).
+4. `rng.choice(array, size=val, replace)` : Picks random items from an existing list/array.
+5. `rng.shuffle(array)` : Shuffles an array in-place (great for shuffling datasets).
 
   
